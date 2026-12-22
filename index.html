@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAMA FYP PLANNER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0f;color:#fff;font-family:system-ui,-apple-system,sans-serif;padding:16px}
+.shell{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 18px}
+.logo{width:46px;height:46px;border-radius:13px;background:#a3e635;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}
+.brand span{color:#a3e635}
+.small{font-size:10px;letter-spacing:2px;color:#9ca3af}
+.hero{background:linear-gradient(180deg,#1a1a24,#101017);border:1px solid #262633;border-radius:22px;padding:22px}
+.hero h1{font-size:30px;line-height:1.1;margin:10px 0}
+.hero h1 em{color:#a3e635;font-style:normal}
+.hero p{color:#a1a1aa;font-size:13px;line-height:1.6;margin:0}
+.card{background:#14141c;border:1px solid #262633;border-radius:22px;padding:20px;margin-top:16px}
+.label{font-size:11px;letter-spacing:2px;font-weight:800;color:#a3e635;margin-bottom:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid #333344;background:#1e1e2a;color:#fff;padding:11px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.pill.active{background:#a3e635;color:#111;border-color:#a3e635}
+input,select,textarea{width:100%;background:#1e1e2a;border:1px solid #333344;color:#fff;border-radius:12px;padding:13px;font-size:14px;margin-top:8px;outline:none}
+textarea{min-height:90px;resize:vertical}
+.btn{width:100%;background:#a3e635;color:#111;border:0;border-radius:999px;padding:16px;font-weight:900;letter-spacing:1px;font-size:14px;cursor:pointer;margin-top:14px}
+.out{background:#0f0f16;border:1px dashed #3a3a4a;border-radius:16px;padding:16px;margin-top:14px;white-space:pre-wrap;font-size:14px;line-height:1.7}
+.copy{background:#fff;color:#111;border:0;border-radius:999px;padding:12px 16px;font-weight:900;font-size:12px;cursor:pointer;margin-top:10px;width:100%}
+.tag{font-size:10px;border:1px solid #333344;padding:6px 9px;border-radius:999px;color:#d1d5db}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.check{border-top:1px solid #262633;padding:12px 0;display:flex;gap:10px;font-size:13px;line-height:1.5}
+.check b{color:#a3e635}
+footer{display:flex;justify-content:space-between;color:#6b7280;font-size:10px;letter-spacing:1.5px;padding:18px 4px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div class="logo">T</div>
+    <div><div class="brand">TAMA <span>FYP</span> PLANNER</div><div class="small">POSTING · CAPTION · HASHTAG</div></div>
+  </div>
+
+  <div class="hero">
+    <div class="small" style="color:#a3e635">● READY FOR FYP</div>
+    <h1>Bikin caption<br><em>tinggal copy.</em></h1>
+    <p>Pilih jenis konten, isi judul, pencet generate. Langsung dapet caption + hashtag + jam posting terbaik.</p>
+  </div>
+
+  <div class="card">
+    <div class="label">01 / PILIH KONTEN</div>
+    <div class="pills" id="pills">
+      <button class="pill active" data-type="musik">🎵 Musik Original</button>
+      <button class="pill" data-type="motoran">🏍️ Motoran / POV</button>
+      <button class="pill" data-type="edit">✂️ Edit / Before-After</button>
+      <button class="pill" data-type="daily">📱 Daily / Random</button>
+    </div>
+    <input id="judul" placeholder="Judul video lu, misal: Reff lagu galau jam 2 pagi" value="Reff lagu galau jam 2 pagi">
+    <select id="cta">
+      <option value="komen">CTA: Suruh Komen</option>
+      <option value="save">CTA: Suruh Save</option>
+      <option value="follow">CTA: Suruh Follow</option>
+      <option value="share">CTA: Suruh Share</option>
+    </select>
+    <button class="btn" onclick="generate()">✦ GENERATE CAPTION + HASHTAG</button>
+    <div class="out" id="output">Pencet tombol di atas bung, nanti hasilnya muncul di sini...</div>
+    <button class="copy" onclick="copyText()">📋 COPY CAPTION BUAT TIKTOK</button>
+  </div>
+
+  <div class="card">
+    <div class="row"><div class="label" style="margin:0">02 / JAM POSTING TERBAIK</div><span class="tag">WIB</span></div>
+    <div class="check"><b>🔥 19.00 - 21.00</b><span><strong>PRIME TIME - Wajib posting di jam ini.</strong><br>Orang baru pulang, lagi scroll santai.</span></div>
+    <div class="check"><b>☀️ 11.00 - 13.00</b><span><strong>Jam istirahat.</strong><br>Bagus buat konten ringan / lucu.</span></div>
+    <div class="check"><b>🌙 22.00 - 23.00</b><span><strong>Jam galau.</strong><br>Paling bagus buat lagu galau / musik.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label">03 / CHECKLIST SEBELUM POSTING</div>
+    <div class="check"><b>✓</b><span>Hook 3 detik pertama udah bikin orang berhenti scroll?</span></div>
+    <div class="check"><b>✓</b><span>Video udah 1080x1920, jangan upload video burik / hasil download WA</span></div>
+    <div class="check"><b>✓</b><span>Pas di TikTok, aktifin <b>Allow high-quality uploads</b> di More options</span></div>
+    <div class="check"><b>✓</b><span>Reply 5 komen pertama pake video, biar views naik</span></div>
+    <div class="check"><b>✓</b><span>Jangan hapus video kalo views kecil, biarin aja, bisa FYP telat 3-7 hari</span></div>
+  </div>
+
+  <footer><span>TAMA FYP PLANNER</span><span>v1.0 · WEB EDITION</span></footer>
+</div>
+
+<script>
+let currentType = 'musik';
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentType = btn.dataset.type;
+  });
+});
+
+const data = {
+  musik: {
+    hooks: ["Jangan skip, reff-nya ini yang bikin candu 🔥", "Lagu ini gua bikin jam 2 pagi, kok malah nagih ya?", "Kalo lu lagi galau, jangan dengerin ini sendirian"],
+    tags: "#musikindie #laguoriginal #soundoriginal #lagugalau #reffcandu #tiktokindonesia",
+    jam: "22.00 - 23.00 (Jam galau, paling pas buat lagu)"
+  },
+  motoran: {
+    hooks: ["POV: riding malem, pikiran langsung tenang", "Suara knalpot ini obat stres paling ampuh", "Jangan nonton ini sambil nyetir, bahaya nagih"],
+    tags: "#motoran #povriding #anakmotor #sunmori #ridingmalam #fypindonesia",
+    jam: "19.00 - 21.00 (Prime time anak motor)"
+  },
+  edit: {
+    hooks: ["Video burik jadi HD, cuma pake cara ini", "Before - After nya bikin kaget 😱", "Jangan upload sebelum lu edit kayak gini"],
+    tags: "#editing #editvideo #beforeafter #tamatudio #tipsediting #fypindonesia",
+    jam: "11.00 - 13.00 (Jam istirahat, orang suka nonton tutorial)"
+  },
+  daily: {
+    hooks: ["Hari ini gua ngapain aja? Nonton sampe habis", "Random banget hari ini, tapi seru", "Vlog singkat, tapi ending-nya gak ketebak"],
+    tags: "#dailyvlog #vlogindonesia #harigini #ceritahariini #fypindonesia",
+    jam: "19.00 - 21.00 (Prime time)"
+  }
+};
+
+const ctaText = {
+  komen: 'Komen "GAS" kalo lu mau part 2 nya, gua spill di video selanjutnya!',
+  save: 'Save dulu bung, biar gak ilang pas lu butuh!',
+  follow: 'Follow biar gak ketinggalan part 2 nya!',
+  share: 'Share ke temen lu yang lagi galau, dia butuh ini!'
+};
+
+function generate() {
+  const judul = document.getElementById('judul').value || 'Video baru gua';
+  const cta = document.getElementById('cta').value;
+  const d = data[currentType];
+  const hook = d.hooks[Math.floor(Math.random() * d.hooks.length)];
+  const out = `${hook}\n${judul}\n\n${ctaText[cta]}\n\n${d.tags}`;
+  document.getElementById('output').textContent = out + `\n\n⏰ Jam posting saran: ${d.jam}`;
+}
+
+function copyText() {
+  const txt = document.getElementById('output').textContent;
+  navigator.clipboard.writeText(txt).then(() => alert('Udah ke-copy bung! Tinggal paste ke TikTok ✅'));
+}
+generate();
+</script>
+</body>
+</html>
